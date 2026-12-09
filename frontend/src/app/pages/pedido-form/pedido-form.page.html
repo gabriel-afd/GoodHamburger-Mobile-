@@ -1,0 +1,115 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="gh-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/pedidos" text="" />
+    </ion-buttons>
+    <ion-title>{{ title() }}</ion-title>
+    @if (isEdit()) {
+      <ion-buttons slot="end">
+        <ion-button (click)="confirmDelete()" aria-label="Excluir pedido">
+          <ion-icon slot="icon-only" name="trash-outline" />
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gh-page">
+  @if (error(); as message) {
+    <section class="gh-card state-error">
+      <ion-icon name="cloud-offline-outline" />
+      <h2>Sem conexão com a API</h2>
+      <p>{{ message }}</p>
+      <ion-button size="small" (click)="load()">Tentar novamente</ion-button>
+    </section>
+  } @else if (loading()) {
+    @for (i of [1, 2, 3]; track i) {
+      <div class="gh-card skeleton">
+        <ion-skeleton-text [animated]="true" style="width: 40%" />
+        <ion-skeleton-text [animated]="true" style="width: 90%; height: 40px" />
+      </div>
+    }
+  } @else {
+    <p class="intro">Escolha até um item de cada tipo. Combos ganham desconto automático.</p>
+
+    @for (g of groups(); track g.type) {
+      <h3 class="gh-section-title group-title">
+        <ion-icon [name]="g.icon" /> {{ g.label }}
+      </h3>
+      <ion-list lines="full" class="menu-list">
+        <ion-radio-group
+          [value]="selection()[g.type]"
+          [allowEmptySelection]="true"
+          (ionChange)="select(g.type, $any($event).detail.value)"
+        >
+          @for (item of g.items; track item.id) {
+            <ion-item>
+              <ion-radio [value]="item.id" justify="space-between">
+                <span class="item-name">{{ item.name }}</span>
+                <span class="item-price">{{ item.price | currency }}</span>
+              </ion-radio>
+            </ion-item>
+          }
+        </ion-radio-group>
+      </ion-list>
+    }
+
+    <h3 class="gh-section-title">Recebimento</h3>
+    <ion-segment [value]="delivery()" (ionChange)="setDelivery($any($event).detail.value)" class="delivery">
+      <ion-segment-button value="retirada">
+        <ion-icon name="storefront-outline" />
+        <ion-label>Retirar na loja</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="entrega">
+        <ion-icon name="bicycle-outline" />
+        <ion-label>Entrega</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    @if (delivery() === 'entrega') {
+      <div class="gh-card address-card">
+        @if (profileAddress()) {
+          <ion-button fill="clear" size="small" class="use-profile" (click)="useProfileAddress()">
+            <ion-icon slot="start" name="person-circle-outline" />
+            Usar endereço do perfil
+          </ion-button>
+        }
+        <app-address-form [(address)]="address" [showLocation]="true" />
+        @if (!addressOk()) {
+          <p class="address-hint">Informe CEP, rua, número e cidade para a entrega.</p>
+        }
+      </div>
+    }
+
+    <h3 class="gh-section-title">Resumo</h3>
+    <div class="gh-card summary">
+      @if (!selectedItems().length) {
+        <p class="summary-empty">Nenhum item selecionado.</p>
+      } @else {
+        @for (i of selectedItems(); track i.id) {
+          <div class="line"><span>{{ i.name }}</span><span>{{ i.price | currency }}</span></div>
+        }
+        <div class="line line--muted"><span>Subtotal</span><span>{{ subtotal() | currency }}</span></div>
+        @if (discountPct() > 0) {
+          <div class="line line--discount">
+            <span>Desconto ({{ discountPct() | percent }})</span><span>-{{ discount() | currency }}</span>
+          </div>
+        }
+        <div class="line line--total"><span>Total</span><span>{{ total() | currency }}</span></div>
+        <p class="summary-note">Valor final calculado pela API ao salvar.</p>
+      }
+    </div>
+  }
+</ion-content>
+
+@if (!loading() && !error()) {
+  <ion-footer class="ion-no-border footer">
+    <ion-button expand="block" (click)="submit()" [disabled]="!canSubmit()">
+      @if (saving()) {
+        <ion-spinner name="crescent" />
+      } @else {
+        {{ isEdit() ? 'Salvar alterações' : 'Fazer pedido' }} · {{ total() | currency }}
+      }
+    </ion-button>
+  </ion-footer>
+}

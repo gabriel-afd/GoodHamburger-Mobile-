@@ -1,0 +1,56 @@
+<ion-content class="auth-page" [fullscreen]="true">
+  <div class="auth-hero">
+    <app-brand-logo class="auth-logo" />
+    <h1>Bem-vindo de volta</h1>
+    <p>Entre para acessar o painel operacional.</p>
+  </div>
+
+  <div class="auth-card">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="E-mail"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        placeholder="voce@exemplo.com"
+        formControlName="email"
+        [errorText]="form.controls.email.hasError('required') ? 'Informe seu e-mail.' : 'E-mail inválido.'"
+      >
+        <ion-icon slot="start" name="mail-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="Senha"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        errorText="Informe sua senha."
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-button type="submit" expand="block" class="auth-submit" [disabled]="submitting()">
+        @if (submitting()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Entrar
+          <ion-icon slot="end" name="arrow-forward" />
+        }
+      </ion-button>
+    </form>
+
+    <button type="button" class="auth-demo" (click)="fillDemo()">
+      Usar conta de demonstração
+    </button>
+
+    <p class="auth-footer">
+      Ainda não tem conta?
+      <a routerLink="/cadastro" routerDirection="forward">Criar conta</a>
+    </p>
+  </div>
+</ion-content>

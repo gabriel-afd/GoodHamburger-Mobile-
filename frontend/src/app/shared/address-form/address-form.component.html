@@ -1,0 +1,108 @@
+<div class="address">
+  <div class="cep-row">
+    <ion-input
+      class="cep"
+      fill="outline"
+      labelPlacement="floating"
+      label="CEP"
+      inputmode="numeric"
+      placeholder="00000-000"
+      [maxlength]="9"
+      [value]="address().cep"
+      (ionInput)="onCepInput($any($event).detail.value)"
+      [class.ion-invalid]="!!cepError()"
+      [class.ion-touched]="!!cepError()"
+      [errorText]="cepError() ?? ''"
+      helperText="O endereço é preenchido pelo ViaCEP."
+    />
+    <ion-button fill="clear" class="cep-btn" (click)="lookup()" [disabled]="cepLoading()" aria-label="Buscar CEP">
+      @if (cepLoading()) {
+        <ion-spinner name="crescent" />
+      } @else {
+        <ion-icon slot="icon-only" name="search-outline" />
+      }
+    </ion-button>
+  </div>
+
+  <ion-input
+    fill="outline"
+    labelPlacement="floating"
+    label="Rua"
+    [value]="address().logradouro"
+    (ionInput)="patch({ logradouro: $any($event).detail.value ?? '' })"
+  />
+
+  <div class="row">
+    <ion-input
+      fill="outline"
+      labelPlacement="floating"
+      label="Número"
+      inputmode="numeric"
+      [value]="address().numero"
+      (ionInput)="patch({ numero: $any($event).detail.value ?? '' })"
+    />
+    <ion-input
+      fill="outline"
+      labelPlacement="floating"
+      label="Complemento"
+      [value]="address().complemento"
+      (ionInput)="patch({ complemento: $any($event).detail.value ?? '' })"
+    />
+  </div>
+
+  <ion-input
+    fill="outline"
+    labelPlacement="floating"
+    label="Bairro"
+    [value]="address().bairro"
+    (ionInput)="patch({ bairro: $any($event).detail.value ?? '' })"
+  />
+
+  <div class="row row--city">
+    <ion-input
+      fill="outline"
+      labelPlacement="floating"
+      label="Cidade"
+      [value]="address().localidade"
+      (ionInput)="patch({ localidade: $any($event).detail.value ?? '' })"
+    />
+    <ion-input
+      fill="outline"
+      labelPlacement="floating"
+      label="UF"
+      [maxlength]="2"
+      [value]="address().uf"
+      (ionInput)="patch({ uf: ($any($event).detail.value ?? '').toUpperCase() })"
+    />
+  </div>
+
+  @if (showLocation()) {
+    <div class="location">
+      <ion-button expand="block" fill="outline" (click)="useLocation()" [disabled]="locLoading()">
+        @if (locLoading()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          <ion-icon slot="start" name="locate-outline" />
+          Usar minha localização
+        }
+      </ion-button>
+
+      @if (locError()) {
+        <p class="loc-error">{{ locError() }}</p>
+      }
+
+      @if (distance() !== null) {
+        <div class="loc-result">
+          <ion-icon name="map-outline" />
+          <div>
+            <strong>Você está a {{ distance() | number: '1.1-1' }} km da loja</strong>
+            <span>{{ store.name }}</span>
+            @if (mapsUrl(); as url) {
+              <a [href]="url" target="_blank" rel="noopener">Ver no mapa</a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

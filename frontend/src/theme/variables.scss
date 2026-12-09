@@ -1,0 +1,35 @@
+// Tema Good Hamburger — cores da marca aplicadas aos componentes Ionic.
+// https://ionicframework.com/docs/theming/
+
+:root {
+  --gh-bg: #f8f5f0;
+  --gh-surface: #ffffff;
+  --gh-ink: #1d1916;
+  --gh-muted: #8a8077;
+  --gh-line: #ebe5dd;
+  --gh-brand: #e4572e;
+  --gh-brand-soft: #fdebe4;
+  --gh-cheddar: #ffb627;
+  --gh-cheddar-soft: #fff4dc;
+  --gh-dark: #1d1916;
+  --gh-radius-sm: 12px;
+  --gh-radius: 18px;
+
+  --ion-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ion-background-color: var(--gh-bg);
+  --ion-text-color: var(--gh-ink);
+
+  --ion-color-primary: #e4572e;
+  --ion-color-primary-rgb: 228, 87, 46;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c94d28;
+  --ion-color-primary-tint: #e76843;
+
+  --ion-color-secondary: #ffb627;
+  --ion-color-secondary-rgb: 255, 182, 39;
+  --ion-color-secondary-contrast: #1d1916;
+  --ion-color-secondary-contrast-rgb: 29, 25, 22;
+  --ion-color-secondary-shade: #e0a022;
+  --ion-color-secondary-tint: #ffbd3d;
+}

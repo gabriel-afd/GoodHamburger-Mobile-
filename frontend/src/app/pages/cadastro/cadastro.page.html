@@ -1,0 +1,85 @@
+<ion-header class="ion-no-border auth-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="Voltar" />
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="auth-page">
+  <div class="auth-hero auth-hero--compact">
+    <app-brand-logo class="auth-logo" />
+    <h1>Criar conta</h1>
+    <p>Preencha seus dados para acessar o sistema.</p>
+  </div>
+
+  <div class="auth-card">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="Nome completo"
+        autocomplete="name"
+        formControlName="name"
+        [errorText]="form.controls.name.hasError('required') ? 'Informe seu nome.' : 'O nome deve ter ao menos 3 caracteres.'"
+      >
+        <ion-icon slot="start" name="person-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="E-mail"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        placeholder="voce@exemplo.com"
+        formControlName="email"
+        [errorText]="form.controls.email.hasError('required') ? 'Informe seu e-mail.' : 'E-mail inválido.'"
+      >
+        <ion-icon slot="start" name="mail-outline" aria-hidden="true" />
+      </ion-input>
+
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="Senha"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+        helperText="Mínimo de 6 caracteres."
+        [errorText]="form.controls.password.hasError('required') ? 'Crie uma senha.' : 'A senha deve ter ao menos 6 caracteres.'"
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-input
+        fill="outline"
+        labelPlacement="floating"
+        label="Confirmar senha"
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmPassword"
+        [errorText]="form.controls.confirmPassword.hasError('required') ? 'Confirme sua senha.' : 'As senhas não coincidem.'"
+      >
+        <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true" />
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      <ion-button type="submit" expand="block" class="auth-submit" [disabled]="submitting()">
+        @if (submitting()) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Criar conta
+          <ion-icon slot="end" name="arrow-forward" />
+        }
+      </ion-button>
+    </form>
+
+    <p class="auth-footer">
+      Já tem uma conta?
+      <a routerLink="/login" routerDirection="back">Entrar</a>
+    </p>
+  </div>
+</ion-content>

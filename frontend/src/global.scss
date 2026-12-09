@@ -1,0 +1,175 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Fonte da marca */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+/* ---------- Telas de autenticação (login e cadastro) ---------- */
+.auth-page {
+  --background: var(--gh-dark);
+}
+
+.auth-header ion-toolbar {
+  --background: var(--gh-dark);
+  --color: #fff7ee;
+}
+
+.auth-hero {
+  padding: calc(48px + var(--ion-safe-area-top, 0px)) 24px 32px;
+  color: #fff7ee;
+  background:
+    radial-gradient(120% 80% at 100% 100%, rgba(228, 87, 46, 0.55) 0%, transparent 55%),
+    radial-gradient(80% 60% at 0% 0%, rgba(255, 182, 39, 0.18) 0%, transparent 60%),
+    var(--gh-dark);
+
+  h1 {
+    margin: 28px 0 6px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 247, 238, 0.72);
+  }
+}
+
+.auth-hero--compact {
+  padding-top: 8px;
+
+  h1 {
+    margin-top: 20px;
+  }
+}
+
+.auth-logo {
+  --logo-size: 44px;
+}
+
+.auth-card {
+  min-height: 100%;
+  padding: 28px 20px 40px;
+  border-radius: 28px 28px 0 0;
+  background: var(--gh-bg);
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  ion-input {
+    --border-radius: 12px;
+    --background: var(--gh-surface);
+  }
+
+  ion-input ion-icon[slot='start'] {
+    margin-inline-end: 8px;
+    color: var(--gh-muted);
+  }
+}
+
+.auth-submit {
+  margin-top: 8px;
+  height: 52px;
+  font-weight: 700;
+  --border-radius: 14px;
+}
+
+.auth-demo {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--gh-line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--gh-muted);
+  background: transparent;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--gh-muted);
+
+  a {
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    text-decoration: none;
+  }
+}
+
+/* ---------- Área logada (abas) ---------- */
+.gh-toolbar {
+  --background: var(--gh-dark);
+  --color: #fff7ee;
+
+  ion-title { font-weight: 800; letter-spacing: -0.02em; }
+  ion-back-button { --color: #fff7ee; }
+}
+
+.gh-page {
+  --background: var(--gh-bg);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 32px;
+}
+
+.gh-section-title {
+  margin: 22px 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gh-muted);
+}
+
+.gh-card {
+  padding: 16px;
+  border: 1px solid var(--gh-line);
+  border-radius: 16px;
+  background: var(--gh-surface);
+}
+
+ion-tab-bar {
+  --border: 1px solid var(--gh-line);
+}

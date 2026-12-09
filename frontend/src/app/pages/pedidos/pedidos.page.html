@@ -1,0 +1,62 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="gh-toolbar">
+    <ion-title>Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gh-page">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content pullingText="Puxe para atualizar" refreshingSpinner="crescent" />
+  </ion-refresher>
+
+  @if (error(); as message) {
+    <section class="state state--error">
+      <ion-icon name="cloud-offline-outline" />
+      <h2>Sem conexão com a API</h2>
+      <p>{{ message }}</p>
+      <ion-button size="small" (click)="load()">Tentar novamente</ion-button>
+    </section>
+  } @else if (loading()) {
+    @for (i of [1, 2, 3]; track i) {
+      <div class="gh-card skeleton">
+        <ion-skeleton-text [animated]="true" style="width: 35%" />
+        <ion-skeleton-text [animated]="true" style="width: 80%" />
+        <ion-skeleton-text [animated]="true" style="width: 50%" />
+      </div>
+    }
+  } @else if (!orders().length) {
+    <section class="state">
+      <div class="empty-icon"><img src="assets/logo.svg" alt="" /></div>
+      <h2>Nenhum pedido</h2>
+      <p>Toque no botão + para criar o primeiro pedido.</p>
+    </section>
+  } @else {
+    <div class="summary">
+      <span>{{ orders().length }} {{ orders().length === 1 ? 'pedido' : 'pedidos' }}</span>
+      <strong>{{ revenue() | currency }}</strong>
+    </div>
+    <p class="hint">Toque para editar · deslize para a esquerda para excluir</p>
+
+    <ion-list lines="none" class="list">
+      @for (o of orders(); track o.id) {
+        <ion-item-sliding #sliding>
+          <ion-item [routerLink]="['/app/pedidos', o.id]" [detail]="false" class="order-item">
+            <app-order-card [order]="o" [address]="addresses.get(o.id)" />
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="confirmDelete(o, sliding)">
+              <ion-icon slot="top" name="trash-outline" />
+              Excluir
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      }
+    </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/app/pedidos/novo" aria-label="Novo pedido">
+      <ion-icon name="add" />
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,92 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="painel-toolbar">
+    <ion-title>
+      <app-brand-logo class="painel-logo" />
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="painel">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content pullingText="Puxe para atualizar" refreshingSpinner="crescent" />
+  </ion-refresher>
+
+  <section class="greeting">
+    <div class="avatar">
+      @if (profile.photo(); as photo) {
+        <img [src]="photo" alt="" />
+      } @else {
+        {{ initials() }}
+      }
+    </div>
+    <div>
+      <p class="greeting-label">Painel operacional</p>
+      <h1>{{ greeting() }}, {{ firstName() }}!</h1>
+      <p class="greeting-email">{{ user()?.email }}</p>
+    </div>
+  </section>
+
+  @if (error(); as message) {
+    <section class="state state--error">
+      <ion-icon name="cloud-offline-outline" />
+      <h2>Sem conexão com a API</h2>
+      <p>{{ message }}</p>
+      <ion-button size="small" (click)="load()">Tentar novamente</ion-button>
+    </section>
+  } @else {
+    <div class="kpis">
+      @if (loading()) {
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="kpi"><ion-skeleton-text [animated]="true" style="width: 60%" /><ion-skeleton-text [animated]="true" style="width: 40%; height: 22px" /></div>
+        }
+      } @else {
+        <div class="kpi kpi--brand">
+          <span>Pedidos hoje</span>
+          <strong>{{ todayCount() }}</strong>
+          <small>{{ orders().length }} no total</small>
+        </div>
+        <div class="kpi kpi--green">
+          <span>Faturamento</span>
+          <strong>{{ revenue() | currency }}</strong>
+          <small>todos os pedidos</small>
+        </div>
+        <div class="kpi kpi--cheddar">
+          <span>Ticket médio</span>
+          <strong>{{ avgTicket() | currency }}</strong>
+          <small>por pedido</small>
+        </div>
+        <div class="kpi kpi--dark">
+          <span>Combos completos</span>
+          <strong>{{ combos() }}</strong>
+          <small>com 20% de desconto</small>
+        </div>
+      }
+    </div>
+
+    <ion-button expand="block" class="cta" routerLink="/app/pedidos/novo">
+      <ion-icon slot="start" name="add-outline" />
+      Novo pedido
+    </ion-button>
+
+    <div class="section-head">
+      <h3>Pedidos recentes</h3>
+      <a routerLink="/app/pedidos">Ver todos <ion-icon name="chevron-forward" /></a>
+    </div>
+
+    @if (!loading() && !recent().length) {
+      <section class="state">
+        <div class="empty-icon"><img src="assets/logo.svg" alt="" /></div>
+        <h2>Nenhum pedido ainda</h2>
+        <p>Crie o primeiro pedido para ver os indicadores aqui.</p>
+      </section>
+    }
+
+    <div class="recent">
+      @for (o of recent(); track o.id) {
+        <a class="recent-item" [routerLink]="['/app/pedidos', o.id]">
+          <app-order-card [order]="o" [address]="addresses.get(o.id)" />
+        </a>
+      }
+    </div>
+  }
+</ion-content>

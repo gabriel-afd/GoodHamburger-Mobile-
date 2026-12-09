@@ -1,0 +1,54 @@
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ion-input {
+  --border-radius: 12px;
+  --background: var(--gh-surface);
+}
+
+.cep-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+
+  .cep { flex: 1; }
+  .cep-btn { margin-top: 6px; height: 44px; }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+
+.row--city {
+  grid-template-columns: 1fr 72px;
+}
+
+.location ion-button {
+  --border-radius: 12px;
+  height: 46px;
+}
+
+.loc-error {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--ion-color-danger);
+}
+
+.loc-result {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--gh-cheddar-soft);
+
+  ion-icon { font-size: 1.3rem; color: #8a5a00; flex-shrink: 0; margin-top: 2px; }
+  div { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--gh-muted); }
+  strong { color: var(--gh-ink); font-size: 0.92rem; }
+  a { color: var(--ion-color-primary); font-weight: 700; text-decoration: none; }
+}

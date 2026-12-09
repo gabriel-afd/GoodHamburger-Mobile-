@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="gh-toolbar">
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gh-page">
+  <!-- Foto (câmera) -->
+  <section class="gh-card profile">
+    <button type="button" class="avatar" (click)="changePhoto()" aria-label="Alterar foto">
+      @if (profile.photo(); as photo) {
+        <img [src]="photo" alt="Foto de perfil" />
+      } @else {
+        <span>{{ initials() }}</span>
+      }
+      <span class="avatar-cam"><ion-icon name="camera-outline" /></span>
+    </button>
+    <h2>{{ user()?.name }}</h2>
+    <p>{{ user()?.email }}</p>
+    <div class="photo-actions">
+      <ion-button size="small" fill="outline" (click)="changePhoto()">
+        <ion-icon slot="start" name="camera-outline" />
+        {{ profile.photo() ? 'Trocar foto' : 'Adicionar foto' }}
+      </ion-button>
+      @if (profile.photo()) {
+        <ion-button size="small" fill="clear" color="medium" (click)="removePhoto()">
+          <ion-icon slot="start" name="trash-outline" />
+          Remover
+        </ion-button>
+      }
+    </div>
+  </section>
+
+  <!-- Endereço (ViaCEP) -->
+  <h3 class="gh-section-title">Endereço de entrega padrão</h3>
+  <section class="gh-card">
+    <app-address-form [(address)]="address" />
+    <ion-button expand="block" class="save" (click)="saveAddress()" [disabled]="!addressOk()">
+      Salvar endereço
+    </ion-button>
+  </section>
+
+  <!-- Notificações -->
+  <h3 class="gh-section-title">Notificações</h3>
+  <section class="gh-card row-card">
+    <ion-icon name="notifications-outline" class="row-icon" />
+    <div class="row-text">
+      <strong>Avisos de pedidos</strong>
+      <span>
+        @switch (notifPermission()) {
+          @case ('granted') { Ativadas }
+          @case ('denied') { Bloqueadas nas configurações }
+          @default { Ainda não autorizadas }
+        }
+      </span>
+    </div>
+    <ion-button size="small" (click)="testNotification()">
+      {{ notifPermission() === 'granted' ? 'Testar' : 'Ativar' }}
+    </ion-button>
+  </section>
+
+  <!-- API -->
+  <h3 class="gh-section-title">Servidor da API</h3>
+  <section class="gh-card">
+    <ion-input
+      fill="outline"
+      labelPlacement="floating"
+      label="Endereço da API .NET"
+      inputmode="url"
+      [value]="apiUrl()"
+      (ionInput)="apiUrl.set($any($event).detail.value ?? '')"
+      helperText="No celular, use o IP do computador. Ex.: http://192.168.0.10:5247/api"
+    >
+      <ion-icon slot="start" name="server-outline" aria-hidden="true" />
+    </ion-input>
+
+    @if (apiStatus() === 'ok' || apiStatus() === 'error') {
+      <p class="api-status" [class.api-status--ok]="apiStatus() === 'ok'">
+        <ion-icon [name]="apiStatus() === 'ok' ? 'checkmark-circle' : 'close-circle'" />
+        {{ apiMessage() }}
+      </p>
+    }
+
+    <div class="api-actions">
+      <ion-button (click)="testApi()" [disabled]="apiStatus() === 'testing'">
+        @if (apiStatus() === 'testing') {
+          <ion-spinner name="crescent" />
+        } @else {
+          Salvar e testar
+        }
+      </ion-button>
+      <ion-button fill="clear" color="medium" (click)="resetApi()">Restaurar padrão</ion-button>
+    </div>
+  </section>
+
+  <ion-button expand="block" fill="outline" color="danger" class="logout" (click)="confirmLogout()">
+    <ion-icon slot="start" name="log-out-outline" />
+    Sair da conta
+  </ion-button>
+</ion-content>

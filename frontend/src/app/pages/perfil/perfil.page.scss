@@ -1,0 +1,112 @@
+ion-input {
+  --border-radius: 12px;
+  --background: var(--gh-surface);
+
+  ion-icon[slot='start'] { margin-inline-end: 8px; color: var(--gh-muted); }
+}
+
+.profile {
+  text-align: center;
+
+  h2 { margin: 12px 0 2px; font-size: 1.2rem; font-weight: 800; color: var(--gh-ink); }
+  p { margin: 0; color: var(--gh-muted); font-size: 0.9rem; }
+}
+
+.avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--gh-dark);
+  background: var(--gh-cheddar);
+
+  img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+}
+
+.avatar-cam {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--gh-surface);
+  border-radius: 50%;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--ion-color-primary);
+}
+
+.photo-actions {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.save {
+  margin-top: 14px;
+  height: 46px;
+  font-weight: 700;
+  --border-radius: 12px;
+}
+
+.row-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row-icon {
+  flex-shrink: 0;
+  padding: 9px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  color: var(--ion-color-primary);
+  background: var(--gh-brand-soft);
+}
+
+.row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  strong { color: var(--gh-ink); }
+  span { font-size: 0.82rem; color: var(--gh-muted); }
+}
+
+.api-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ion-color-danger);
+
+  ion-icon { flex-shrink: 0; margin-top: 2px; }
+}
+
+.api-status--ok { color: #1f6b3f; }
+
+.api-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.logout {
+  margin-top: 28px;
+  height: 48px;
+  font-weight: 700;
+  --border-radius: 14px;
+}
